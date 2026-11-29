@@ -339,7 +339,7 @@ class ObdMainWindow(QMainWindow):
         self.content_panel.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.content_panel.setMaximumHeight(500)
         pl = QVBoxLayout(self.content_panel)
-        pl.setContentsMargins(12, 10, 12, 10)
+        pl.setContentsMargins(8, 6, 8, 6)
 
         self.content_stack = QStackedWidget()
         self.content_stack.setVisible(False)      # empty until a page is opened
@@ -396,6 +396,7 @@ class ObdMainWindow(QMainWindow):
         page = self.pages.get(name)
         if page is None:
             return
+        self._set_panel_size(False)
         self._current_page = name
         self.title_label.setText(name)
         self.content_stack.setVisible(True)
@@ -415,8 +416,16 @@ class ObdMainWindow(QMainWindow):
             page.set_selection_enabled(checked)
         self._show_mode_page(code)
 
+    def _set_panel_size(self, compact):
+        """Settings page: small frame. Other pages: the normal big frame."""
+        if compact:
+            self.content_panel.setMaximumSize(400, 260)
+        else:
+            self.content_panel.setMaximumSize(16777215, 500)   # 16777215 = no width limit
+
     def on_settings(self):
         page = self.pages["Settings"]
+        self._set_panel_size(True)
         self._current_page = "Settings"
         self.title_label.setText("Settings")
         self.content_stack.setVisible(True)
@@ -552,6 +561,7 @@ class ObdMainWindow(QMainWindow):
 
     def clear_page_area(self):
         """Empty right-hand side (no page open)."""
+        self._set_panel_size(False)
         self._current_page = None
         self.title_label.setText(APP_TITLE)
         self.edit_switch.setVisible(False)
@@ -879,7 +889,7 @@ class ObdMainWindow(QMainWindow):
         if self.dark_mode != dark:
             self.dark_mode = dark
             self.apply_theme()
-            
+
     def toggle_theme(self):
         self.dark_mode = not self.dark_mode
         self.apply_theme()
