@@ -355,6 +355,7 @@ class HomePage(QWidget):
     def apply_theme(self):
         c = DARK if self.dark_mode else LIGHT
         teal = "#2BB5A0" if self.dark_mode else "#0E7769"
+        tint = "rgba(43, 181, 160, 45)" if self.dark_mode else "rgba(14, 119, 105, 30)"
 
         self.name_label.setStyleSheet(f"color: {c['text_primary']};")
 
@@ -363,13 +364,15 @@ class HomePage(QWidget):
                            color: {c['text_primary']};
                            border: 1px solid {c['border']};
                            border-radius: {RADIUS_SM}px; }}
-            #helpButton:hover {{ border: 1px solid {c['accent_blue']}; }}
+            #helpButton:hover {{ border: 1px solid {teal}; color: {teal}; }}
+            #helpButton:pressed {{ border: 1px solid {teal}; background-color: {tint}; }}
         """)
         self.theme_toggle.setStyleSheet(f"""
             #themeToggle {{ background-color: {c['bg_panel']};
                             border: 1px solid {c['border']};
                             border-radius: {RADIUS_SM}px; }}
-            #themeToggle:hover {{ border: 1px solid {c['accent_blue']}; }}
+            #themeToggle:hover {{ border: 1px solid {teal}; }}
+            #themeToggle:pressed {{ border: 1px solid {teal}; background-color: {tint}; }}
         """)
         self.theme_toggle.setIcon(
             make_theme_icon(self.dark_mode, c["toggle_icon"])
