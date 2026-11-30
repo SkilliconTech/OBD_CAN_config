@@ -1521,5 +1521,7 @@ class ConfigurationTool(QMainWindow):
         self.new_tree.viewport().update()
 
         self._refresh_toolbar_theme(c)
+        self.target_selector.apply_theme(c)
+        self.home_button.apply_theme(c)
         self.log_pages.set_theme(c)
         self.classic_can_page.set_theme(c)

@@ -56,3 +56,12 @@ class HomeButton(QPushButton):
                            border-radius: {RADIUS_SM}px; }}
             #homeButton:hover {{ border: 1px solid {c['accent_blue']}; }}
         """)
+
+    def apply_theme(self, c):
+        self.setIcon(make_home_icon(c["toggle_icon"]))
+        self.setStyleSheet(f"""
+            #homeButton {{ background-color: {c['bg_panel']};
+                           border: 1px solid {c['border']};
+                           border-radius: {RADIUS_SM}px; }}
+            #homeButton:hover {{ border: 1px solid {c['accent_blue']}; }}
+        """)
